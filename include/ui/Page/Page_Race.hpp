@@ -14,7 +14,7 @@ namespace ui
     class Page_Race : public gear::UIPage
     {
     public:
-        uint8_t mPad1D0[0x150]; // 0x150
+        uint8_t mPad1D0[0x150]; // 0x1D0
         gear::UIControlT<eui::ControlBase>* mRacePageControl; // 0x320
         uint8_t mPad328[0x28]; // 0x328
         sead::Buffer<ui::RaceWindow*> mRaceWindows;

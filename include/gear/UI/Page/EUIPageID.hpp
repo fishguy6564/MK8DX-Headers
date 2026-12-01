@@ -153,6 +153,8 @@ namespace gear
             EUIPageID(EUIPageID_ item) : mValue(item) {}
             EUIPageID(int32_t item) : mValue(static_cast<EUIPageID_>(item)) {}
 
+            constexpr operator EUIPageID_() const { return mValue; }
+
             ~EUIPageID() {}
     };
 }

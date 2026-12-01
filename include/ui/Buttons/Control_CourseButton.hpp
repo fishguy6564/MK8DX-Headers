@@ -16,7 +16,7 @@ namespace ui
         nn::ui2d::Pane* mCourseNameTextPane;        // 0x3D8
         nn::ui2d::Pane* mDummyTexPane;              // 0x3E0
         nn::ui2d::Pane* mCourseTexPane;             // 0x3E8
-        bool mAnimatorAltState;                     // 0x3F0
+        bool mIsGPButton;                           // 0x3F0
         uint8_t mPad3F1[0x7];                       // 0x3F1
 
         Control_CourseButton(bool);

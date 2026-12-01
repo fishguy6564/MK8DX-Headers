@@ -42,6 +42,8 @@ namespace ui
             ECup(ECup_ item) : mValue(item) {}
             ECup(int32_t item) : mValue(static_cast<ECup_>(item)) {}
 
+            constexpr operator ECup_() const { return mValue; }
+
             ~ECup() {}
     };
 }

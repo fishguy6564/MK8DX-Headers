@@ -5,4 +5,5 @@
 namespace ui
 {
     void SetPlayerType(int, gear::RacePlayerType);
+    void DecideOKBack(uint32_t);
 }

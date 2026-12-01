@@ -19,6 +19,8 @@ namespace mush
             EDriverID(EDriverID_ item) : mValue(item) {}
             EDriverID(int32_t item) : mValue(static_cast<EDriverID_>(item)) {}
 
+            constexpr operator EDriverID_() const { return mValue; }
+
             ~EDriverID() {}
     };
 }

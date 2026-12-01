@@ -23,6 +23,16 @@ namespace ui
             DLCState(DLCState_ item) : mValue(item) {}
             DLCState(int32_t item) : mValue(static_cast<DLCState_>(item)) {}
 
+            constexpr operator DLCState_() const { return mValue; }
+
+            // bool operator==(const DLCState& other) const {
+            //     return this->mValue == other.mValue;
+            // }
+
+            // bool operator==(const int32_t other) const {
+            //     return this->mValue == other;
+            // }
+
             ~DLCState() {}
     };
 }

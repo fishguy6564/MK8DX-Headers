@@ -19,6 +19,8 @@ namespace mush
             EBodyID(EBodyID_ item) : mValue(item) {}
             EBodyID(int32_t item) : mValue(static_cast<EBodyID_>(item)) {}
 
+            constexpr operator EBodyID_() const { return mValue; }
+
             ~EBodyID() {}
     };
 }

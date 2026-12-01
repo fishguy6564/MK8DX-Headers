@@ -27,5 +27,7 @@ namespace gear
 
         uint32_t mStateFlags; // 0x48
         uint32_t mPad4C; // 0x4C
+
+        void setBounding(gear::UIControl*);
     };
 }

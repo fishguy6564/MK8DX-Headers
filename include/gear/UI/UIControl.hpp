@@ -60,7 +60,7 @@ namespace gear
         uint32_t mInteractionStatus; //0x58
         uint32_t mPad5C; //0x5C
         UICursor* mCursor; // 0x60
-        uint32_t mCursorIndex; //0x68
+        int32_t mCursorIndex; //0x68
         uint32_t mPad6C; // 0x6C
         uint32_t mPad70; //0x70
         uint32_t mPad74; //0x74

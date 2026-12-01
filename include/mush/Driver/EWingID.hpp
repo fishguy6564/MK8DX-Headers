@@ -19,6 +19,8 @@ namespace mush
             EWingID(EWingID_ item) : mValue(item) {}
             EWingID(int32_t item) : mValue(static_cast<EWingID_>(item)) {}
 
+            constexpr operator EWingID_() const { return mValue; }
+
             ~EWingID() {}
     };
 }

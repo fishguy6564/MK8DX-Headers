@@ -14,8 +14,8 @@ namespace gear
                 public:
                     enum EDir_ : int32_t
                     {
-                        DIR_00,
-                        DIR_01
+                        Forward,
+                        Backward
                     };
 
                     EDir_ mValue;

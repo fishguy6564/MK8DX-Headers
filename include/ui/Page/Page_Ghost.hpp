@@ -5,6 +5,9 @@
 #include <ui/Control/Control_RivalGhostVolume.hpp>
 #include <ui/Control/Control_GhostDetail.hpp>
 
+#include <ui/Buttons/Control_Button.hpp>
+#include <gear/UI/Flow/UIFlow_CrossFade.hpp>
+
 #include <container/seadPtrArray.h>
 
 #include "Page_Login.hpp"
@@ -22,14 +25,28 @@ namespace ui
             int32_t mBuckets[10];
         };
 
+        enum EButtonType : int32_t
+        {
+            SingleRace,
+            GhostRace,
+            GhostWatch,
+            GhostDownload,
+            GhostUpload
+        };
+
         static inline Record (*sGhostRecord)[96] = nullptr;
         static inline sead::Heap** sGhostLoadHeap = nullptr;
 
-        uint8_t mPad1F8[0x5C0]; // 0x1F8
-        sead::PtrArray<Control_RivalGhost> mRivalGhostControls; // 0x7B8
-        uint8_t mPad7C8[0x30]; // 0x7C8
-        sead::PtrArray<Control_RivalGhostVolume> mRivalGhostVolumeControls; // 0x7F8
-        uint8_t mPad808[0x88]; // 0x808
+        uint8_t mPad1F8[0x30]; // 0x1F8
+        gear::UIFlow_Open mRaceStartFlow; // 0x228
+        gear::UIFlow_CrossFade mBackFlow; // 0x378
+        gear::UIFlow_Open mDialogFlow1; // 0x3A0
+        gear::UIFlow_CrossFade mGhostScrollListFlow; // 0x4F0
+        gear::UIFlow_Open mFlowOpen3; // 0x518
+        gear::UIFlow_Open mDialogFlow2; // 0x668
+        sead::FixedPtrArray<Control_RivalGhost, 6> mRivalGhostControls; // 0x7B8
+        sead::FixedPtrArray<Control_RivalGhostVolume, 10> mRivalGhostVolumeControls; // 0x7F8
+        sead::FixedPtrArray<Control_Button, 5> mButtons; // 0x858
         Control_GhostBase* mControlGhostBase; // 0x890
         Control_GhostDetail* mControlGhostDetail; // 0x898
         uintptr_t mPad8A0; // 0x8A0
@@ -58,4 +75,5 @@ namespace ui
             return 0;
         }
     };
+    static_assert(offsetof(Page_Ghost, mControlGhostBase) == 0x890, "FUCK");
 }

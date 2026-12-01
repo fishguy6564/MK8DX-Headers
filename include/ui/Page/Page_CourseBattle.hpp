@@ -18,5 +18,6 @@ namespace ui
         uint8_t mPad498[0x30]; // 0x498
         gear::UIControl* mLayoutParent; // 0x4C8
         Control_CourseButton* mCourseButtons[8]; // 0x4D0
+        uint8_t mPad510[0x08]; // 0x510
     };
 }

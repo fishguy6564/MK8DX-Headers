@@ -9,8 +9,10 @@ namespace ui
             enum EDialogType_ : int32_t 
             {
                 None=-1,
-                Unknown,
-                YesNo
+                Ok,
+                YesNo,
+                NoYes,
+                Wait
             };
 
             EDialogType_ mValue;
@@ -19,6 +21,8 @@ namespace ui
 
             EDialogType(EDialogType_ item) : mValue(item) {}
             EDialogType(int32_t item) : mValue(static_cast<EDialogType_>(item)) {}
+
+            constexpr operator EDialogType_() const { return mValue; }
 
             ~EDialogType() {}
     };

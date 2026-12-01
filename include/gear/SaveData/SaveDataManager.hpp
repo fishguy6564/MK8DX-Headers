@@ -8,6 +8,8 @@
 
 #include <container/seadSafeArray.h>
 
+#include "SaveDataGhostListStaff.hpp"
+
 namespace gear
 {
     // Forward declaration
@@ -85,6 +87,8 @@ namespace gear
         bool mLoadGhostDone; // 0x4E9
         bool mSaveGhostResult; // 0x4EA
         bool mSaveGhostDone; // 0x4EB
+        uint8_t mPad4EC[0xB6044]; // 0x4EC
+        SaveDataGhostListStaff mGhostListStaff; // 0xB6530
 
         bool loadGhost(gear::SaveDataManager::LoadGhostParam const&);
 

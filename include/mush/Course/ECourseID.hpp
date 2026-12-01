@@ -6,14 +6,19 @@ namespace mush
     class ECourseID
     {
         public:
-            enum ECourseID_ : int32_t {};
+            enum ECourseID_ : uint32_t {
+                Invalid = 0xFFFFFFFF
+            };
 
             ECourseID_ mValue;
             
             const char* text_(int);
 
-            ECourseID(ECourseID_ item) : mValue(item) {}
-            ECourseID(int32_t item) : mValue(static_cast<ECourseID_>(item)) {}
+            ECourseID() : mValue(ECourseID_::Invalid) {}
+            ECourseID(ECourseID_ course) : mValue(course) {}
+            ECourseID(int32_t course) : mValue(static_cast<ECourseID_>(course)) {}
+
+            constexpr operator ECourseID_() const { return mValue; }
 
             ~ECourseID() {}
     };

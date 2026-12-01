@@ -9,6 +9,8 @@
 #include "gear/UI/Input/UICursor.hpp"
 #include "gear/UI/Flow/UIFlow.hpp"
 
+#include <gear/UI/Flow/UIFlow_Open.hpp>
+
 #include "EUIPageID.hpp"
 
 #include "heap/seadHeapMgr.h"
@@ -24,6 +26,13 @@ namespace gear
     class UIPage : public eui::Screen
     {
         public:
+            enum class DialogState : uint32_t
+            {
+                DIALOG_OPEN = 100,
+                DIALOG_POLL = 101,
+                DIALOG_DONE = 999
+            };
+
             class EControlType
             {
                 public:
@@ -49,26 +58,26 @@ namespace gear
             virtual ~UIPage() {}; //0x00, 0x08!
             virtual bool checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*)const override; //0x10!
             virtual sead::RuntimeTypeInfo::Interface const* getRuntimeTypeInfo(void)const override; //0x18!
-            virtual const char* getLayoutName_(void)const override { return "cm_Page_Dummy"; }; //0x20!
-            virtual eui::LayoutEx* doCreateLayout_(sead::Heap *) override; //0x28!
-            virtual void doSetupDrawInfo_(void) override; //0x30!
-            virtual void doCreateUIController_(sead::Heap *) override; //0x38!
-            virtual void doCreateResourceAccessor_(sead::Heap *) override; //0x40!
-            virtual void doCreateTagProcessor_(sead::Heap *) override; //0x48!
-            virtual void doBuildLayout_(sead::SafeStringBase<char> const&, nn::ui2d::ResourceAccessor *) override; //0x50!
-            virtual void doLoadResource_(sead::Heap *) override; //0x58!
-            virtual void updateButton_(void) override {}; //0x60!
+            virtual const char* getLayoutName_(void)const override { return "cm_Page_Dummy"; }; //0x68!
+            virtual eui::LayoutEx* doCreateLayout_(sead::Heap *) override; //0x90!
+            virtual void doSetupDrawInfo_(void) override; //0xB0!
+            virtual void doCreateUIController_(sead::Heap *) override; //0xB8!
+            virtual void doCreateResourceAccessor_(sead::Heap *) override; //0xC0!
+            virtual void doCreateTagProcessor_(sead::Heap *) override; //0xC8!
+            virtual void doBuildLayout_(sead::SafeStringBase<char> const&, nn::ui2d::ResourceAccessor *) override; //0xD0!
+            virtual void doLoadResource_(sead::Heap *) override; //0xD8!
+            virtual void updateButton_(void) override {}; //0x180!
             virtual void updateControl_(void) override; //0x188!
-            virtual void onDialogUpdateRun_(ui::Page_Dialog &) {}; //0x10C!
-            virtual void onDialogComplete_(ui::Page_Dialog &) {}; //0x110!
-            virtual void onDialogEnd_(ui::Page_Dialog &) {}; //0x114!
-            virtual void onDialogSeq_(ui::Page_Dialog &) {}; //0x118!
-            virtual void onDialogSeqEnd_(ui::Page_Dialog &) {}; //0x11C!
-            virtual void onCreateCursor_(void); //0x120!
-            virtual void onCreate_(void) {}; //0x124!
-            virtual void onInit_(void) {}; //0x128!
-            virtual void onIn_(void) {}; //0x12C!
-            virtual void onRun_(void) {}; //0x130!
+            virtual void onDialogUpdateRun_(ui::Page_Dialog &) {}; //0x218!
+            virtual void onDialogComplete_(ui::Page_Dialog &) {}; //0x220!
+            virtual void onDialogEnd_(ui::Page_Dialog &) {}; //0x228!
+            virtual void onDialogSeq_(ui::Page_Dialog &) {}; //0x230!
+            virtual void onDialogSeqEnd_(ui::Page_Dialog &) {}; //0x238!
+            virtual void onCreateCursor_(void); //0x240!
+            virtual void onCreate_(void) {}; //0x248!
+            virtual void onInit_(void) {}; //0x250!
+            virtual void onIn_(void) {}; //0x258!
+            virtual void onRun_(void) {}; //0x260!
             virtual void onOpen_(gear::UIFlow const&) {}; //0x134!
             virtual void onClose_(gear::UIFlow const&) {}; //0x138!
             virtual void onComplete_(void) {}; //0x13C!
@@ -109,7 +118,7 @@ namespace gear
             uint32_t mSubState; // 0x124
 
             uintptr_t mPad128; // 0x128
-            uint32_t mStateStep; // 0x130
+            uint32_t mSubStateFrame; // 0x130 total amount of frames spent in current sub state
             uint32_t mPad134; // 0x134
             uintptr_t mPad138; // 0x138
             uintptr_t mPad140; // 0x140
@@ -149,17 +158,25 @@ namespace gear
             uint16_t mPad1BE; // 0x1BE
 
             uintptr_t mPad1C0; // 0x1C0
-            uint32_t mPad1C8; // 0x1C8
+            DialogState mDialogState; // 0x1C8
             uint8_t mPad1CC; // 0x1CC
 
+            void toRun_();
             void toStateSub_(unsigned int);
             void allocAnimator_(unsigned int);
 
             UIAnimator* createAnimator_(unsigned int, gear::UIControl *, unsigned int);
 
             void doFlow(gear::UIFlow *);
+            void startDialogSeq(gear::UIFlow_Open *, unsigned int);
+            void changeDialogSeq(ui::Page_Dialog &,ui::UIDialogReq &);
+            void closeDialogSeq(ui::Page_Dialog &);
+
             void set(gear::UIHeap *,gear::EUIPageID);
             void createControlImpl_(gear::UIControl *, gear::UIControl *, sead::SafeStringBase<char> const&, gear::UIPage::EControlType);
+
+            void createCursor_(uint32_t);
+            void cancelButton(uint32_t);
 
             static void creator() {};
 

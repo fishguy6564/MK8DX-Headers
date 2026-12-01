@@ -4,6 +4,8 @@
 #include <gear/Race/RaceKartInfo.hpp>
 #include <gear/Player/PlayerInfo.hpp>
 
+#include <mush/Course/ECourseID.hpp>
+
 #include <prim/seadSafeString.h>
 
 namespace gear
@@ -16,7 +18,7 @@ namespace gear
             RaceKartInfo mKartInfo; // 0x00
             RaceTime mTotalTime; // 0x1C
             RaceTime mLapTime[7]; // 0x24
-            int32_t mCourseId; // 0x5C
+            mush::ECourseID mCourseId; // 0x5C
             char16_t mPlayerName[11]; // 0x60
             uint8_t mPad76[2]; // 0x76
             uint8_t mCountryId[4]; // 0x78

@@ -19,6 +19,8 @@ namespace mush
             ETireID(ETireID_ item) : mValue(item) {}
             ETireID(int32_t item) : mValue(static_cast<ETireID_>(item)) {}
 
+            constexpr operator ETireID_() const { return mValue; }
+
             ~ETireID() {}
     };
 }
