@@ -1,6 +1,7 @@
 #pragma once
 
 #include <cstdint>
+#include <versions.hpp>
 
 #include <gear/Actor/Actor.hpp>
 
@@ -42,8 +43,14 @@ namespace gear
             gear::ItemObjBase* throwItemObj; //0xD8
             gear::ItemObjBase* mPreviousUsedItemObj; //0xE0
             uint32_t mPadE8; //0xE8
+#if MK8DX_BUILD_VERSION >= v4_0_0 
+            uint8_t mPadEC; // 0xEC
+            bool mIsItemButtonPress; //0xED
+            uint8_t mPadED[2]; //0xEE
+#else
             bool mIsItemButtonPress; //0xEC
             uint8_t mPadED[3]; //0xED
+#endif
             int32_t mSwapSlotDuration; //0xF0
             bool mItemEndsByUseCount; //0xF4
             uint8_t mPadF5[3]; //0xF5

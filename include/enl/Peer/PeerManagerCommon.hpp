@@ -72,13 +72,8 @@ namespace enl
         virtual bool checkIsNeedSendAID(const int8_t&) override;
         virtual bool isIDTableSync() const override;
         virtual bool isConnectedPrincipalID(const uint64_t&) const override;
-        virtual void registOffline();
-        virtual void clearOffline();
         virtual int32_t getPlayerNum() const;
         virtual void onConnect();
-        virtual void unk07();
-        virtual void unk08();
-        virtual void unk09();
         virtual void initPeerConnect_(PeerInfo*);
         virtual void procPeerConnect_(PeerInfo*);
         virtual void initPeerDisconnect_(PeerInfo*);
@@ -89,6 +84,9 @@ namespace enl
         virtual void initPeerForceDisconnect_(PeerInfo*);
         virtual void initPeerWaitMerge_(PeerInfo*);
         virtual void initPeerEndMerge_(PeerInfo*);
+        virtual void initPeerWaitDemerge_(PeerInfo*);
+        virtual void calcPeerWaitDemerge_(PeerInfo*);
+        virtual void initPeerEndDemerge_(PeerInfo*);
         virtual void initPeerWaitMergeHost_(PeerInfo*);
         virtual void syncConnect_();
         virtual void registPeerInfoAsLocal(const UniqueID&, int32_t);

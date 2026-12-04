@@ -1,12 +1,15 @@
 #pragma once
 
+#include <cstdint>
+
+#include <math/seadVector.h>
+#include <gear/Race/RaceKartCheckerBattle.hpp>
+
 namespace object
 {
     class RaceKartCheckerCoin : public gear::RaceKartCheckerBattle
     {
         public:
-			uint8_t mPad00[0x100];
-			
             void onCrash(int, sead::Vector3<float> const*);
     };
 }

@@ -1,6 +1,7 @@
 #pragma once
 
 #include <cstdint>
+#include <versions.hpp>
 
 #include "KartRigidBody.hpp"
 
@@ -35,13 +36,20 @@ namespace object
 			uint8_t mPad368[0x14]; // 0x368
 			float mSpeed; //0x37C
 			uint8_t mPad380[0xA4];
+#if MK8DX_BUILD_VERSION >= v4_0_0
+			float mPad424; // 0x424 (New float in v4.0.0+)
+#endif
 			float mTopSpeed1; // 0x424
 			float mTopSpeed2; // 0x428
 			float mTopSpeed3; // 0x42C
 			uint8_t mPad430[0x108]; // 0x430
 			sead::Vector3f mPrevPosition; // 0x538
 			uint8_t mPad544[0x44]; // 0x544
+#if MK8DX_BUILD_VERSION >= v4_0_0
+			uint8_t mPad588[0x6C]; // 0x588
+#else
 			uint8_t mPad588[0x70]; // 0x588
+#endif
 
 			//0x5F8
 

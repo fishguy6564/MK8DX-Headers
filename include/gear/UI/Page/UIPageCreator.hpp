@@ -2,7 +2,7 @@
 
 #include <cstdint>
 
-
+#include "EUIPageID.hpp"
 
 #include <eui/Screen/ScreenFactory.hpp>
 
@@ -21,9 +21,8 @@ namespace gear
         virtual const sead::RuntimeTypeInfo::Interface* getRuntimeTypeInfo() const override;
 
         using FactoryFn = UIPage* (*)();
-        FactoryFn mPages[0x87]; // 0x08
-        const char* mScreeNames[0x87]; // 0x440
-        uintptr_t mPad870; // 0x870
+        FactoryFn mPages[MAX_PAGE_NUM]; // 0x08
+        const char* mScreeNames[MAX_PAGE_NUM]; // 0x440
     };
 
     UIPageCreator* GetUIPageCreator(void);

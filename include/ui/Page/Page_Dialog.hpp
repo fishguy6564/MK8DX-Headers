@@ -1,8 +1,8 @@
 #pragma once
-#include "EUIPageID.hpp"
 #include "DialogReq.hpp"
 
-#include "gear/UI/Page/UIPage.hpp"
+#include <gear/UI/Page/UIPage.hpp>
+#include <gear/UI/Page/EUIPageID.hpp>
 
 namespace ui
 {

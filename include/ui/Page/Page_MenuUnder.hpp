@@ -13,10 +13,10 @@ namespace ui
             public:
                 enum EInOut_ : int32_t 
                 {
-                    INOUT_00,
-                    INOUT_01,
-                    INOUT_02,
-                    INOUT_03
+                    BACK_BUTTON,
+                    OK_BUTTON,
+                    BACK_AND_OK_BUTTON,
+                    BACK_AND_OK_TEXT_BUTTON
                 };
 
                 EInOut_ mValue;
@@ -30,6 +30,7 @@ namespace ui
         };
 
         void animIn(ui::Page_MenuUnder::EInOut, bool, bool);
+        void animOut(ui::Page_MenuUnder::EInOut,bool);
     };
 
     Page_MenuUnder* GetMenuUnder();

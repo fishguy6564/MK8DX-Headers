@@ -11,10 +11,10 @@ namespace ui
     class Control_GhostDetail : public gear::UIControlT<eui::ControlBase>
     {
     public:
-        uint8_t mPadB4[0x10]; // 0xB4
-        uint32_t mMinTimeMs; // 0xC4;
-        uint8_t mPadC8[0xC]; // 0xC8
-        uint32_t mMaxTimeMs; // 0xD4
+        uint8_t mPadB4[0x0C]; // 0xB4
+        gear::RaceTime mMinTime; // 0xC0
+        gear::RaceTime mMidTime; // 0xC8;
+        gear::RaceTime mMaxTime; // 0xD0
         uint8_t mPadD8[0xAC]; // 0xD8
         uint32_t mTotalGhosts; // 0x184
 

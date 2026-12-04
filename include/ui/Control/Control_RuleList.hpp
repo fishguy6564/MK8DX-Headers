@@ -1,5 +1,7 @@
 #pragma once
 
+#include <cstdint>
+
 #include "Control_Scroll.hpp"
 #include "../Rule/UIRule.hpp"
 

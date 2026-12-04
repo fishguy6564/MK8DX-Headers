@@ -1,6 +1,8 @@
 #pragma once
 #include <cstdint>
 
+#include <versions.hpp>
+
 namespace gear
 {
     class EUIPageID
@@ -71,6 +73,9 @@ namespace gear
                 MiiSelect, //0x3B
                 CatalogueDialog, //0x3C
                 ShopJumpDialog, //0x3D
+#if MK8DX_BUILD_VERSION >= v4_0_0
+                MovieCatalogDialog, // 0x3E
+#endif
                 WiFi_Select2P, //0x3E
                 WiFi_Login, //0x3F
                 WiFi_Top, //0x40
@@ -158,3 +163,5 @@ namespace gear
             ~EUIPageID() {}
     };
 }
+
+#define MAX_PAGE_NUM (static_cast<int32_t>(gear::EUIPageID::Viewer) + 1)

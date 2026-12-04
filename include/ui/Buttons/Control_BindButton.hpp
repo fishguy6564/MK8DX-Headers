@@ -1,4 +1,5 @@
 #pragma once
+#include <cstdint>
 
 #include "Control_Button.hpp"
 
@@ -9,12 +10,16 @@ namespace ui
 {
     class Control_BindButton : public Control_Button
     {
-        public:
-            void setPage(gear::UIPage *);
-            void setID(gear::UIPage *,int);
-            void setFlow(gear::UIPage *,gear::UIFlow *);
-    };
+    public:
+        uint8_t mPad3CB[0xD]; // 0x3CB
+        bool mPad3D8; // 0x3D8
+        bool mPad3D9; // 0x3D9
+        uint8_t mPad3DA[0x16]; // 0x3DA
 
-    Control_BindButton* GetOKButton();
-    Control_BindButton* GetBackButton();
+        void setPage(gear::UIPage *);
+        void setID(gear::UIPage *, int, bool);
+        void setFlow(gear::UIPage *,gear::UIFlow *);
+
+        void setEnable(bool);
+    };
 }

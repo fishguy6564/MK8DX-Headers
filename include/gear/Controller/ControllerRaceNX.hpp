@@ -7,7 +7,7 @@ namespace gear
     {
         public:
             char pad_00[0x158];
-            sead::Controller* mController; //0x144
+            sead::Controller* mController; //0x158
     };
 
     ControllerRaceNX* GetControllerRace(int);

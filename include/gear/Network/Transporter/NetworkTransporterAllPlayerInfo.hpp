@@ -1,11 +1,11 @@
 #pragma once
 
-#include <enl/ContentTransporter/ContentTransporterCommon.hpp>
+#include <enl/ContentTransporter/ContentTransporterForSingle.hpp>
 #include "../NetworkDataAllPlayerInfo.hpp"
 
 namespace gear
 {
-    class NetworkTransporterAllPlayerInfo : public enl::ContentTransporterCommon<gear::NetworkDataAllPlayerInfo>
+    class NetworkTransporterAllPlayerInfo : public enl::ContentTransporterForSingle<gear::NetworkDataAllPlayerInfo>
     {
     public:
         gear::NetworkDataAllPlayerInfo mSendData; // 0x58
