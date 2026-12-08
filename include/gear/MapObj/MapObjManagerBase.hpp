@@ -3,7 +3,7 @@
 #include <cstdint>
 
 #include <gear/Actor/Actor.hpp>
-#include <gear/Director/TDirectorBase.hpp>
+#include <gear/Director/TDirectorArray.hpp>
 
 #include <container/seadBuffer.h>
 
@@ -12,7 +12,7 @@
 
 namespace gear
 {
-    class MapObjManagerBase : public TDirectorBase<gear::MapObjBase,gear::Actor,sead::Buffer<gear::MapObjBase*>>
+    class MapObjManagerBase : public TDirectorArray<gear::MapObjBase, gear::Actor>
     {
     public:
         virtual bool checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*)const override;
@@ -39,4 +39,10 @@ namespace gear
 
         MapObjManagerBase(gear::MapObjParameter *);
     };
+    static_assert(sizeof(gear::Actor) == 0x38);
+    static_assert(sizeof(sead::Buffer<gear::MapObjBase*>) == 0x10);
+    static_assert(offsetof(MapObjManagerBase, mContainer) == 0x38);
+    static_assert(offsetof(MapObjManagerBase, mPad48) == 0x48);
+    static_assert(offsetof(MapObjManagerBase, mPad4C) == 0x4C);
+    static_assert(offsetof(MapObjManagerBase, mParam) == 0x50);
 }

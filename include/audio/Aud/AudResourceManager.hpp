@@ -37,5 +37,7 @@ namespace audio
         inline static AudResourceManager* get() {
             return *sInstance;
         }
+
+        aal::AudioResourceList* getAudioResourceList(char const*) const;
     };
 }

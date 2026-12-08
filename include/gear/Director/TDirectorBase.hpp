@@ -1,5 +1,7 @@
 #pragma once
 
+#include <cstdint>
+
 #include <gear/ArgumentObj.hpp>
 #include <gear/Actor/ActorVisitor.hpp>
 
@@ -32,6 +34,6 @@ namespace gear
         virtual void exitAfterStructure() {};
 
         TContainer mContainer; // 0x38
-        uint8_t mPad48[0x08]; // 0x48
+        uint8_t mPad48[0x04]; // 0x48
     };
 }
