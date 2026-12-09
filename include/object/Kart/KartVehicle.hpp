@@ -15,6 +15,12 @@
 #include "KartSusKit.hpp"
 #include "KartChassis.hpp"
 #include "KartChassisAnim.hpp"
+#include "KartParameter.hpp"
+
+#include <mush/Driver/EDriverID.hpp>
+#include <mush/Driver/EBodyID.hpp>
+#include <mush/Driver/ETireID.hpp>
+#include <mush/Driver/EWingID.hpp>
 
 namespace object
 {
@@ -52,10 +58,13 @@ namespace object
         uintptr_t mPad98; //0x98
         KartSteerAssist* mKartSteerAssist; //0xA0
         uint32_t mPlayerID; //0xA8
-        uint32_t mPadAC; //0xAC
-        uint32_t mBodyID; //mush::EBodyID 0xB0
-        uint32_t mDriverID; //mush::EDriverID 0xB4
-        uint8_t mPadB8[0x10]; //0xB8 - 0xC7
+        int32_t mPadAC; //0xAC
+        int32_t mPadB0; // 0xB0
+        mush::EBodyID mBodyId; //mush::EBodyID 0xB4
+        mush::EDriverID mDriverId; //mush::EDriverID 0xB8
+        uint32_t mPadBC; // 0xBC
+        mush::ETireID mTireId; // 0xC0
+        mush::EWingID mWingId; // 0xC4
         uint32_t mTeamType; //gear::ETeamType 0xC8
         uint32_t mPadCC; //0xCC
         bool mIsMaster; //0xD0

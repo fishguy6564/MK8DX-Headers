@@ -10,7 +10,7 @@ namespace gear
     {
     public:
         uint8_t mPad00[0x210];
-        RaceKartInfo mKartInfo;
+        RaceKartInfo mKartInfo; // 0x210
 
         void setPlayerInfoFromOther(gear::PlayerInfo const&,bool,bool);
     };

@@ -1,6 +1,8 @@
 #pragma once
 #include <cstdint>
 
+#include <gear/Player/Player.hpp>
+
 namespace gear
 {
     class UIPlayer
@@ -30,6 +32,8 @@ namespace gear
         uint32_t mPad2C0; // 0x2C0
         uint16_t mPad2C4; // 0x2C4
         uint16_t mPad2C6; // 0x2C6
+
+        gear::Player* getPlayer() const;
     };
 
     UIPlayer* GetUIPlayer(uint);
