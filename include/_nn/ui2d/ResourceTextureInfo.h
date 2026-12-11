@@ -18,14 +18,20 @@ namespace nn::ui2d
     class ResourceTextureInfo : public TextureInfo
     {
     public:
-        virtual sead::RuntimeTypeInfo::Interface const* getRuntimeTypeInfo(void)const; //0x00
-        virtual ~ResourceTextureInfo() {}
+        virtual void* GetRuntimeTypeInfo() const override { __builtin_unreachable(); }
+        virtual ~ResourceTextureInfo() override {}
+        virtual void Finalize(nn::gfx::Device*) override { __builtin_unreachable(); }
+        virtual void* GetSize() const override { __builtin_unreachable(); }
+        virtual int32_t GetFormat() const override { __builtin_unreachable(); }
+        virtual bool IsValid() const override { __builtin_unreachable(); }
+        virtual void* GetTextureView() const override { __builtin_unreachable(); }
+        virtual void* GetTextureView() override { __builtin_unreachable(); }
 
         nn::gfx::DescriptorSlot mDescriptorSlot; //0x8
         TextureData* mTextureData; //0x10
 
         ResourceTextureInfo() : mDescriptorSlot(), mTextureData(0) {};
 
-        void Finalize(nn::gfx::TDevice<nn::gfx::ApiVariation<nn::gfx::ApiType<4>, nn::gfx::ApiVersion<8>>> *);
+        // void Finalize(nn::gfx::TDevice<nn::gfx::ApiVariation<nn::gfx::ApiType<4>, nn::gfx::ApiVersion<8>>> *);
     };
 }

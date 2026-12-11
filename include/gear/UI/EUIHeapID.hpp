@@ -8,6 +8,7 @@ namespace gear
         public:
             enum EUIHeapID_ : int32_t 
             {
+                Invalid,
                 TYPE_00,
                 TYPE_01,
                 TYPE_02,
@@ -27,6 +28,8 @@ namespace gear
 
             EUIHeapID(EUIHeapID_ item) : mValue(item) {}
             EUIHeapID(int32_t item) : mValue(static_cast<EUIHeapID_>(item)) {}
+
+            constexpr operator EUIHeapID_() const { return mValue; }
 
             ~EUIHeapID() {}
     };
